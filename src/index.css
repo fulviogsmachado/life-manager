@@ -1,0 +1,275 @@
+@import "tailwindcss";
+
+/* Design tokens — Stitch / Elite Performance Dashboard */
+:root {
+  --color-app: #080614;
+  --color-panel: #110d24;
+  --color-panel-2: #1b1536;
+  --color-panel-high: #241c4a;
+  --color-edge: #342861;
+  --color-edge-subtle: rgba(168, 85, 247, 0.2);
+  --color-ink: #f1f5f9;
+  --color-muted: #94a3b8;
+  --color-muted-variant: #cbd5e1;
+  --color-brand: #a855f7;
+  --color-brand-bright: #d8b4fe;
+  --color-brand-container: #581c87;
+  --color-on-primary: #faf5ff;
+  --color-secondary: #06b6d4;
+  --color-warn: #fbbf24;
+  --color-good: #10b981;
+  --color-bad: #ef4444;
+
+  /* FM26: Inter para tudo (sem fonte display separada) */
+  --font-sans: 'Inter', 'Segoe UI', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Inter', 'Segoe UI', ui-sans-serif, system-ui, sans-serif;
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+}
+
+@theme {
+  --font-sans: var(--font-sans);
+  --font-display: var(--font-display);
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5;
+  margin: 0;
+  background-color: var(--color-app);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+button,
+.font-display {
+  font-family: var(--font-display);
+}
+
+h1 {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+h2 {
+  font-weight: 700;
+  letter-spacing: -0.005em;
+  line-height: 1.25;
+}
+
+h3 {
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.3;
+}
+
+button {
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+/* —— Tipografia FM26 (Inter) —— */
+
+.type-eyebrow,
+.type-panel-title,
+.type-section-title,
+.type-micro-label,
+.type-badge,
+.type-stat,
+.type-stat-lg,
+.type-stat-xl,
+.type-empty-title,
+.type-button,
+.type-nav,
+.type-page-title {
+  font-family: var(--font-display);
+}
+
+.type-eyebrow {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.type-page-title {
+  font-size: clamp(1.75rem, 2vw, 2rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+.type-page-subtitle {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.45;
+}
+
+.type-section-title {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.type-panel-title {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.type-micro-label {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.type-body {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.type-body-sm {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.45;
+}
+
+.type-body-medium {
+  font-family: var(--font-sans);
+  font-weight: 500;
+}
+
+.type-caption {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.type-label {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+.type-nav {
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+.type-meta {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.type-badge {
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.type-club-name {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.type-stat {
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.type-stat-lg {
+  font-size: 1.875rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.type-stat-xl {
+  font-size: clamp(2rem, 4vw, 2.5rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.type-empty-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.15;
+}
+
+.type-button {
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.type-button-secondary {
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: none;
+}
+
+/* Barra de progresso estilo dashboard */
+.progress-track {
+  height: 6px;
+  border-radius: var(--radius-sm);
+  background: var(--color-app);
+  overflow: hidden;
+}
+
+.progress-track-lg {
+  height: 10px;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(90deg, var(--color-secondary), var(--color-brand));
+}
+
+.tactics-pitch {
+  background-color: #0a1f14;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    radial-gradient(circle at center, #1a3a2a 0%, #0a1f14 100%);
+  background-size: 36px 36px, 36px 36px, 100% 100%;
+}

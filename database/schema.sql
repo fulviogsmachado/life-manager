@@ -1,0 +1,1 @@
+-- Schema vazio para inicialização do banco de dados (A implementar de acordo com a escolha do ORM/DB)

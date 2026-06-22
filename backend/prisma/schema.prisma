@@ -1,0 +1,111 @@
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Club {
+  id                   String     @id @default(uuid())
+  name                 String
+  reputation           Int        @default(50) // 0-100
+  
+  // Financas
+  operationalBalance   Float      @default(0) // Caixa Operacional
+  transferBudget       Float      @default(0) // Orçamento de Transferências
+  financialReserve     Float      @default(0) // Reserva Financeira
+  debt                 Float      @default(0) // Dívida
+  
+  // Estadio
+  stadiumCapacity      Int        @default(10000)
+  stadiumQuality       Int        @default(50) // 0-100
+  stadiumMaintenance   Float      @default(10000)
+  
+  // Relacionamentos
+  players              Player[]
+  staff                Staff[]
+}
+
+model Player {
+  id                   String     @id @default(uuid())
+  name                 String
+  age                  Int
+  potential            Int        @default(70) // Potencial dinâmico
+  energy               Float      @default(100.0) // 0-100%
+  moral                Float      @default(100.0) // 0-100%
+  form                 Float      @default(50.0)  // 0-100%
+  professionalism      Int        @default(50)    // 0-100
+  reputation           Int        @default(50)    // 0-100
+  injuryHistory        String     @default("[]")  // JSON stringificado
+
+  // Atributos Fisicos
+  pace                 Int        @default(50)
+  acceleration         Int        @default(50)
+  stamina              Int        @default(50)
+  strength             Int        @default(50)
+  balance              Int        @default(50)
+  agility              Int        @default(50)
+  jumping              Int        @default(50)
+
+  // Atributos Tecnicos
+  passing              Int        @default(50)
+  firstTouch           Int        @default(50)
+  dribbling            Int        @default(50)
+  finishing            Int        @default(50)
+  tackling             Int        @default(50)
+  marking              Int        @default(50)
+  crossing             Int        @default(50)
+  technique            Int        @default(50)
+
+  // Atributos Mentais
+  decisions            Int        @default(50)
+  positioning          Int        @default(50)
+  offTheBall           Int        @default(50)
+  vision               Int        @default(50)
+  composure            Int        @default(50)
+  anticipation         Int        @default(50)
+  teamwork             Int        @default(50)
+  workRate             Int        @default(50)
+  concentration        Int        @default(50)
+  aggression           Int        @default(50)
+
+  // Relacionamentos
+  clubId               String?
+  club                 Club?      @relation(fields: [clubId], references: [id])
+  contract             Contract?
+}
+
+model Staff {
+  id                   String     @id @default(uuid())
+  name                 String
+  role                 String     // Enum ou String: COACH, PHYSIO, SCOUT, DIRECTOR
+  
+  // Atributos base
+  mental               Int        @default(50)
+  technical            Int        @default(50)
+  tactical             Int        @default(50)
+  knowledge            Int        @default(50)
+
+  // Relacionamentos
+  clubId               String?
+  club                 Club?      @relation(fields: [clubId], references: [id])
+  contract             Contract?
+}
+
+model Contract {
+  id                   String     @id @default(uuid())
+  salary               Float
+  durationMonths       Int
+  bonusAmount          Float      @default(0)
+  releaseClause        Float      @default(0)
+  squadRole            String     // STAR, ROTATION, RESERVE, YOUTH
+
+  // Relacionamentos: Pode pertencer a um jogador ou a um membro da equipe
+  playerId             String?    @unique
+  player               Player?    @relation(fields: [playerId], references: [id])
+  
+  staffId              String?    @unique
+  staff                Staff?     @relation(fields: [staffId], references: [id])
+}
